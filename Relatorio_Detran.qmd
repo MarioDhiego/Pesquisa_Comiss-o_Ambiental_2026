@@ -2,6 +2,8 @@
 lang: pt-BR
 format: 
   pdf:
+    pdf-engine: xelatex
+    latex-auto-install: false
     documentclass: article
     papersize: a4
     toc: false # O sumário será gerado manualmente na ordem certa
@@ -15,6 +17,7 @@ format:
     include-in-header:
       text: |
         \usepackage{etoolbox}
+        \usepackage{xltabular}
         % Força a centralização do título da TOC nativa
         \patchcmd{\tableofcontents}{\section*}{\section*\centering}{}{}
         
@@ -38,6 +41,9 @@ execute:
   warning: false # Oculta avisos do R
   message: false # Oculta mensagens do R
 ---
+
+
+
 
 
 
@@ -698,12 +704,6 @@ Para aprofundar a compreensão das escolhas de mobilidade, a Tabela a seguir apr
 ```{r tabela-cruzada, warning=FALSE, message=FALSE, echo=FALSE}
 #| tbl-cap: "Distribuição Sociodemográfico e por Modal de Transporte dos Servidores do DETRAN-PA"
 
-library(gtsummary)
-library(kableExtra)
-library(tidyverse)
-library(lubridate)
-
-
 # 1. Preparação dos dados e Agrupamentos
 dados_cruzados <- dados %>%
   mutate(
@@ -815,14 +815,12 @@ Este panorama evidencia que o futuro Plano de Logística Sustentável deve adota
 
 
 ```{r calc-inline-conclusao, include=FALSE}
-# CONSIDERAÇÕES FINAIS
-
 # Cálculos de proporção global para a conclusão
 total_respostas <- nrow(dados)
 
 # Acesso à internet
-pct_net_res <- round((sum(dados$internet_residencial == "Sim", na.rm = TRUE) / total_respostas) * 100, 1)
-pct_net_mov <- round((sum(dados$internet_celular == "Sim", na.rm = TRUE) / total_respostas) * 100, 1)
+pct_net_res <- round((sum(dados$internet_na_sua_casa == "Sim", na.rm = TRUE) / total_respostas) * 100, 1)
+pct_net_mov <- round((sum(dados$internet_no_seu_celularr == "Sim", na.rm = TRUE) / total_respostas) * 100, 1)
 ```
 
 
